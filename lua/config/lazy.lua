@@ -51,3 +51,10 @@ require("lazy").setup({
     },
   },
 })
+
+-- Mason 国内镜像配置
+require("mason").setup({
+  github = {
+    download_url_template = "https://mirror.ghproxy.com/https://github.com/%s/releases/download/%s/%s",
+  },
+})

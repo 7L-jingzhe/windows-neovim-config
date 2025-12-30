@@ -28,11 +28,11 @@ return {
         scss = { "prettier" },
         json = { "prettier" },
       },
-      formatters = {
-        prettier = {
-          prepend_args = { "--tab-width", "4", "--use-tabs", "false" },
-        },
-      },
+      -- formatters = {
+      --   prettier = {
+      --     prepend_args = { "--tab-width", "4", "--use-tabs", "false" },
+      --   },
+      -- },
     },
   },
   -- 先配置 nvim-ts-context-commentstring
