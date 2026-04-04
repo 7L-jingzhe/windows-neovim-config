@@ -100,11 +100,11 @@ return {
       formatters_by_ft = {
         rust = { "rustfmt" }, -- 对 rust 文件使用 rustfmt 格式化
       },
-      -- 可选：保存时自动格式化
-      format_on_save = {
-        timeout_ms = 500,
-        lsp_fallback = true,
-      },
+      -- -- 可选：保存时自动格式化
+      -- format_on_save = {
+      --   timeout_ms = 500,
+      --   lsp_fallback = true,
+      -- },
     },
   },
 
