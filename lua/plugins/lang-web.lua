@@ -1,19 +1,7 @@
--- 用于前端开发的配置
+-- 前端开发配置：Vue, React, TypeScript, HTML, CSS 等
 
 return {
-  {
-    "williamboman/mason.nvim",
-    opts = {
-      ensure_installed = {
-        "vue-language-server",
-        "eslint-lsp",
-        "prettier",
-        "typescript-language-server",
-        "html-lsp",
-        "css-lsp",
-      },
-    },
-  },
+  -- 格式化：统一使用 prettier
   {
     "stevearc/conform.nvim",
     opts = {
@@ -28,14 +16,10 @@ return {
         scss = { "prettier" },
         json = { "prettier" },
       },
-      -- formatters = {
-      --   prettier = {
-      --     prepend_args = { "--tab-width", "4", "--use-tabs", "false" },
-      --   },
-      -- },
     },
   },
-  -- 先配置 nvim-ts-context-commentstring
+
+  -- 注释插件：根据上下文智能切换注释风格
   {
     "JoosepAlviste/nvim-ts-context-commentstring",
     lazy = true,
@@ -43,23 +27,18 @@ return {
       enable_autocmd = false,
     },
   },
-  -- 然后配置 Comment.nvim
   {
     "numToStr/Comment.nvim",
     dependencies = { "JoosepAlviste/nvim-ts-context-commentstring" },
     opts = function()
-      local commentstring_ok, commentstring = pcall(require, "ts_context_commentstring.integrations.comment_nvim")
-      local pre_hook = nil
-
-      if commentstring_ok then
-        pre_hook = commentstring.create_pre_hook()
-      end
-
+      local commentstring = require("ts_context_commentstring.integrations.comment_nvim")
       return {
-        pre_hook = pre_hook,
+        pre_hook = commentstring.create_pre_hook(),
       }
     end,
   },
+
+  -- Treesitter 语法解析
   {
     "nvim-treesitter/nvim-treesitter",
     opts = {
