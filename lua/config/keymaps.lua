@@ -38,6 +38,12 @@ vim.keymap.set("n", "<leader>tp", function()
   vim.cmd("tab terminal " .. shell)
 end, { desc = "New Tab PowerShell" })
 
+-- 新标签页打开 wsl
+vim.keymap.set("n", "<leader>tu", function()
+  local shell = vim.fn.executable("wsl") == 1 and "wsl" or "powershell"
+  vim.cmd("tab terminal " .. shell)
+end, { desc = "New Tab wsl" })
+
 -- 终端模式下按 ESC 退出输入模式
 function _G.set_terminal_esc()
   vim.keymap.set("t", "<Esc>", "<C-\\><C-n>", { buffer = true })

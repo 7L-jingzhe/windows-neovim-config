@@ -12,14 +12,17 @@ return {
           __inherited_from = "openai",
           api_key_name = "DEEPSEEK_API_KEY",
           endpoint = "https://api.deepseek.com",
-          model = "deepseek-coder",
+          model = "deepseek-chat", -- 官方已下线 deepseek-coder；可选 deepseek-chat / deepseek-reasoner
           max_tokens = 8192,
         },
       },
     },
-    -- 如果想从源代码构建，则运行 `make BUILD_FROM_SOURCE=true`
-    build = "make",
-    -- build = "powershell -ExecutionPolicy Bypass -File Build.ps1 -BuildFromSource false" -- 适用于Windows
+    -- Windows 上一般没有 make，而且 avante 自带的 Makefile 只支持 Linux/macOS（UNAME 判断会直接 error），
+    -- 所以这里用仓库里的 PowerShell 脚本下载预编译原生库（libAvante*.dll）。
+    -- 否则 :Lazy 里会持续报 build 失败，avante 的 tokenizer / repo-map 等功能也不可用。
+    build = vim.fn.has("win32") == 1
+        and "powershell -ExecutionPolicy Bypass -File Build.ps1 -BuildFromSource false"
+      or "make",
     dependencies = {
       "nvim-treesitter/nvim-treesitter",
       "stevearc/dressing.nvim",
