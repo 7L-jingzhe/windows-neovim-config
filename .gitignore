@@ -6,3 +6,5 @@ debug
 foo.*
 *.log
 data
+# clangd 编译数据库桥接的缓存（见 lua/config/clangd_db.lua）
+.cache/
