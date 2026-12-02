@@ -17,31 +17,28 @@ keymap.set("i", "jk", "<ESC>")
 keymap.set("n", "<leader>sv", "<C-w>v") -- 垂直分割
 keymap.set("n", "<leader>sh", "<C-w>s") -- 水平分割
 
--- 终端切换
-keymap.set("n", "<c-/>", function() terminal.toggle() end)
-keymap.set("n", "<c-_>", function() terminal.toggle() end)
+-- 终端切换（vim.g.term_shell = "cmd /c pwsh -NoLogo"，见 config/options.lua）
+keymap.set("n", "<c-/>", function() terminal.toggle(vim.g.term_shell) end)
+keymap.set("n", "<c-_>", function() terminal.toggle(vim.g.term_shell) end)
 
--- Windows: 执行当前 Python 文件
+-- Windows: 执行当前 Python 文件（终端是 pwsh，所以用 PowerShell 语法）
 keymap.set("n", "<leader>py", function()
   vim.cmd("w")
   local file = vim.fn.expand("%")
   local dir = vim.fn.expand("%:p:h")
-  local drive_letter = dir:sub(1, 2)
-  local cmd = string.format("%s & cd %s & uv run %s \n", drive_letter, dir, file)
-  terminal.toggle()
+  local cmd = string.format('Set-Location -LiteralPath "%s"; uv run "%s"\n', dir, file)
+  terminal.toggle(vim.g.term_shell)
   vim.api.nvim_feedkeys(cmd, "n", false)
 end, { desc = "Run Python file in terminal" })
 
--- 新标签页打开 PowerShell
+-- 新标签页打开 PowerShell（PowerShell 7，oh-my-posh 主题生效）
 vim.keymap.set("n", "<leader>tp", function()
-  local shell = vim.fn.executable("pwsh") == 1 and "pwsh" or "powershell"
-  vim.cmd("tab terminal " .. shell)
+  vim.cmd("tab terminal " .. vim.g.term_shell)
 end, { desc = "New Tab PowerShell" })
 
 -- 新标签页打开 wsl
 vim.keymap.set("n", "<leader>tu", function()
-  local shell = vim.fn.executable("wsl") == 1 and "wsl" or "powershell"
-  vim.cmd("tab terminal " .. shell)
+  vim.cmd("tab terminal " .. (vim.fn.executable("wsl") == 1 and "wsl" or ""))
 end, { desc = "New Tab wsl" })
 
 -- 终端模式下按 ESC 退出输入模式
